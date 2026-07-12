@@ -1,3 +1,65 @@
+/* ================= MOBILE HAMBURGER MENU ================= */
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('navMenu');
+const navOverlay = document.getElementById('navOverlay');
+
+function openMenu() {
+    hamburger.classList.add('active');
+    navMenu.classList.add('active');
+    navOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden'; // stop background scroll while menu open
+}
+
+function closeMenu() {
+    hamburger.classList.remove('active');
+    navMenu.classList.remove('active');
+    navOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+if (hamburger) {
+    hamburger.addEventListener('click', () => {
+        const isOpen = navMenu.classList.contains('active');
+        isOpen ? closeMenu() : openMenu();
+    });
+}
+
+if (navOverlay) {
+    navOverlay.addEventListener('click', closeMenu);
+}
+
+// close menu when a nav link is tapped (mobile)
+if (navMenu) {
+    navMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
+}
+
+// auto-close the drawer if screen is resized back to desktop
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) {
+        closeMenu();
+    }
+});
+
+/* ================= SMOOTH SCROLL FOR ANCHOR LINKS ================= */
+// works for any link on the page pointing to a same-page section, e.g. href="#contact"
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+        if (targetId.length > 1) {
+            const targetEl = document.querySelector(targetId);
+            if (targetEl) {
+                e.preventDefault();
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                closeMenu();
+            }
+        }
+    });
+});
+
+
+/* ================= STANDARDS MENU TOGGLE ================= */
 function toggleStandards() {
     let menu = document.getElementById("standardsMenu");
 
@@ -8,7 +70,6 @@ function toggleStandards() {
         menu.style.flexDirection = "column";
     }
 }
-
 
 
 // Show button when scroll down
