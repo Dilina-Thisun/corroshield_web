@@ -1,25 +1,41 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Gallery</title>
+<meta charset="UTF-8">
+<title>Project Gallery | Corroshield</title>
 <link rel="stylesheet" href="./css/style.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="./img/favicor_img/logo.jpg">
+<meta name="description" content="Photos of industrial corrosion protection works and coating projects by Corroshield, Sri Lanka.">
+<meta property="og:title" content="Project Gallery | Corroshield">
+<meta property="og:description" content="Photos of industrial corrosion protection works and coating projects by Corroshield, Sri Lanka.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
 <header>
-    <h2>CORROSHIED.LK</h2>
-    <nav>
+    <h2>CORROSHIELD.LK</h2>
+
+    <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav id="navMenu">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="gallery.html">Gallery</a>
+        <a href="instruments.html">Instruments</a>
         <a href="contact.html">Contact</a>
     </nav>
 </header>
 
-<!-- HERO HEADER -->
+<div class="nav-overlay" id="navOverlay"></div><!-- HERO HEADER -->
 <div class="gallery-hero">
     <h1>Our Project Gallery</h1>
     <p>Industrial corrosion protection works & engineering solutions</p>
@@ -28,12 +44,12 @@
 <!-- GALLERY GRID -->
 <div class="gallery-section">
 
-    <img src="./img/20210324_193655.jpg" onclick="openLightbox(this)">
-    <img src="./img/20210324_193653.jpg" onclick="openLightbox(this)">
-    <img src="./img/TimePhoto_20210403_112831.jpg" onclick="openLightbox(this)">
-    <img src="./img/TimePhoto_20210403_112834.jpg" onclick="openLightbox(this)">
-    <img src="./img/TimePhoto_20210403_115546.jpg" onclick="openLightbox(this)">
-    <img src="./img/TimePhoto_20210403_115537.jpg" onclick="openLightbox(this)">
+    <img src="./img/20210324_193655.jpg" alt="Corrosion protection project photo 1" loading="lazy" onclick="openLightbox(this)" tabindex="0">
+    <img src="./img/20210324_193653.jpg" alt="Corrosion protection project photo 2" loading="lazy" onclick="openLightbox(this)" tabindex="0">
+    <img src="./img/TimePhoto_20210403_112831.jpg" alt="Corrosion protection project photo 3" loading="lazy" onclick="openLightbox(this)" tabindex="0">
+    <img src="./img/TimePhoto_20210403_112834.jpg" alt="Corrosion protection project photo 4" loading="lazy" onclick="openLightbox(this)" tabindex="0">
+    <img src="./img/TimePhoto_20210403_115546.jpg" alt="Corrosion protection project photo 5" loading="lazy" onclick="openLightbox(this)" tabindex="0">
+    <img src="./img/TimePhoto_20210403_115537.jpg" alt="Corrosion protection project photo 6" loading="lazy" onclick="openLightbox(this)" tabindex="0">
 
 </div>
 
@@ -41,7 +57,7 @@
 
 <!-- LIGHTBOX -->
 <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img">
+    <img id="lightbox-img" alt="Enlarged project photo">
 </div>
 
 
@@ -73,8 +89,8 @@
 
         <div>
             <h3>Contact</h3>
-            <p>Email: arunarajaratne@gmail.com</p>
-            <p>Phone: +94 77 731 3785</p>
+            <p>Email: <a href="mailto:arunarajaratne@gmail.com">arunarajaratne@gmail.com</a></p>
+            <p>Phone: <a href="tel:+94777313785">+94 77 731 3785</a></p>
             <p>Sri Lanka</p>
         </div>
 
@@ -84,13 +100,18 @@
     <p>
         &copy; 2026 corroshield.lk. All rights reserved.
         Designed & Developed by
-        <a href="https://dilina-thisun.github.io/DT_Solution/" target="_blank">
+        <a href="https://dtsolution.vercel.app/" target="_blank">
             DT.SOLUTION
         </a>
     </p>
 </div>
 
 </footer>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a class="whatsapp-float" href="https://wa.me/94777313785" target="_blank" rel="noopener" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+    <img src="./img/whatsapp.svg" alt="">
+</a>
 
 <script src="./js/script.js"></script>
 

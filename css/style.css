@@ -1478,3 +1478,71 @@ img{
     border-radius:12px;
     box-shadow:0 5px 15px rgba(0,0,0,0.15);
 }
+
+/* ================= RESPONSIVE v2 (mobile fixes) ================= */
+img, video { max-width: 100%; }
+video { height: auto; }
+.hamburger { border: 0; background: none; padding: 0; }
+.hamburger:focus-visible, nav a:focus-visible, .hero-btn:focus-visible { outline: 2px solid #e17055; outline-offset: 3px; }
+.video-slider { scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.video-card { scroll-snap-align: center; }
+.footer-container a { display: block; padding: 3px 0; }
+.footer-container p a { display: inline; padding: 0; }
+
+@media (max-width: 768px) {
+    /* backdrop-filter on the header trapped the fixed drawer inside it and made the page 2x wide */
+    header { backdrop-filter: none; -webkit-backdrop-filter: none; background: #0a3d62; }
+    html, body { overflow-x: hidden; }
+    .info-card { width: 100%; max-width: 420px; }
+    .info-section { padding: 40px 16px; }
+    .whatsapp-float { width: 52px; height: 52px; right: 14px; bottom: 80px; }
+    .whatsapp-float img { width: 30px; height: 30px; }
+}
+
+@media (max-width: 768px) {
+    /* hero image is a wide logo: show it whole instead of cropping it */
+    .hero-small, .about-hero, .gallery-hero {
+        background-size: cover;
+        background-position: center;
+    }
+    .hero-small { height: auto; min-height: 420px; }
+    .about-hero { height: auto; min-height: 280px; padding: 60px 20px; }
+    .gallery-hero { height: auto; min-height: 240px; padding: 50px 20px; }
+    .hero-overlay { background: rgba(0, 0, 0, 0.74); padding: 40px 0; }
+    .hero-content { padding: 0 20px; text-align: center; }
+    .hero-content h1, .about-hero h1, .gallery-hero h1 { font-size: 26px !important; line-height: 1.25; }
+    .hero-content p, .about-hero p, .gallery-hero p { font-size: 15px; }
+    .section { padding: 40px 20px; }
+    .about-us-box { margin: 24px 16px; padding: 22px 18px; }
+    .vm-section { padding: 30px 16px; gap: 24px; }
+    .vm-image img { width: 100%; height: auto; }
+    .gallery-section { padding: 24px 16px; grid-template-columns: 1fr; }
+    .gallery-section img { height: 220px; }
+    .category-title { margin: 36px 16px 10px; }
+    .category-title h2 { font-size: 22px; }
+    .contact-wrapper { padding: 24px 16px; }
+    .detail-box a, .detail-box a:visited { color: #fff; overflow-wrap: anywhere; font-size: 15px; }
+    .footer-container { padding: 30px 20px; gap: 22px; }
+    .footer-bottom { padding: 16px; font-size: 13px; }
+    .video-section { padding: 40px 0; }
+    .video-slider { padding: 0 16px 10px; gap: 16px; }
+    .video-card { min-width: 85vw; }
+    .standards-btn { bottom: 14px; left: 14px; padding: 10px 14px; font-size: 14px; }
+    .standards-menu { left: 14px; bottom: 62px; width: min(240px, calc(100vw - 28px)); }
+    #backToTop { bottom: 14px; right: 14px; }
+    .lightbox img { max-width: 94vw; max-height: 86vh; }
+    nav a { min-height: 44px; }
+}
+@media (max-width: 400px) {
+    header { padding: 12px 14px; }
+    header h2 { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .type-text { width: auto; border-right: 0; }
+}
+
+.menu-open .whatsapp-float, .menu-open .standards-btn, .menu-open #backToTop { display: none !important; }
+
+/* keep header + drawer above the dark overlay so menu links and the close button are tappable */
+header { z-index: 1100; }
